@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- P122: The version is 0.0.31, which releases the `maker` field of `plugin.json` for the registry format 4 build, which reads it from the newest listed version.
 - F1250-6: `plugin.json` declares `maker` as `soksak`, the publisher of the release organisation.
 - P111: `test/stand-in-rules.test.mjs` fails on a module, timer, global, inline program, PATH tool or stand-in identifier in the tests, and the events test takes its runtime from the plugin API fixture instead of a hand-written object.
 - P120: The version is 0.0.30, which releases P118.

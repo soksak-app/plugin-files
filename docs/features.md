@@ -1,5 +1,6 @@
 # Features
 
+- [~] P122 — P1: Release the `maker` field of `plugin.json` as version 0.0.31, which the registry format 4 build reads from the newest listed version. Remains: the push to main and the release run.
 - [o] P121 — P1: The package.json repository field names the repository by its https address, https://github.com/soksak-app/plugin-files, the form that the registry requires. Input: the field held the npm form git+https://github.com/soksak-app/plugin-files.git. Behavior: the field holds https://github.com/soksak-app/plugin-files. Verified: make check passes.
 - [o] F1250-6 — P1, follows core F1250: `plugin.json` declares the publisher `maker` as `soksak`, which the core plugin reader requires. Red: the `validateManifest` of the current core refused the manifest of HEAD with `plugin files: maker is required`. Green: the converted manifest passes `validateManifest`.
 - [o] P120 — P0, for P119: Release 0.0.30, which publishes P118.

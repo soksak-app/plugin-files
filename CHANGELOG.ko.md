@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- P122: version은 0.0.31이고, registry format 4 build가 목록에 오른 최신 version에서 읽는 `plugin.json`의 `maker` 필드를 release한다.
 - P121: package.json의 repository 필드는 registry가 요구하는 https://github.com/soksak-app/plugin-files 형식이다.
 - F1250-6: `plugin.json`이 `maker`를 `soksak`으로 선언한다. 배포 조직의 publisher다.
 - P111: `test/stand-in-rules.test.mjs`는 시험의 module, timer, global, inline program, PATH tool, stand-in 식별자에서 실패하고, events 시험은 손으로 쓴 객체 대신 plugin API fixture의 runtime을 쓴다.
