@@ -1,5 +1,6 @@
 # 기능
 
+- [o] P121 — P1: package.json의 repository 필드는 registry가 요구하는 https 주소 https://github.com/soksak-app/plugin-files로 저장소를 적는다. 입력: 필드가 npm 형식 git+https://github.com/soksak-app/plugin-files.git였다. 동작: 필드는 https://github.com/soksak-app/plugin-files를 담는다. 검증: make check 통과.
 - [o] F1250-6 — P1, core F1250을 따른다: `plugin.json`은 publisher `maker`를 `soksak`으로 선언한다. core plugin reader가 이를 요구한다. Red: 현재 core의 `validateManifest`가 HEAD의 manifest를 `plugin files: maker is required`로 거부했다. Green: 변환된 manifest가 `validateManifest`를 통과한다.
 - [o] P120 — P0, P119를 위해: P118을 담은 0.0.30을 release한다.
 - [o] P119 — P0, P118 다음: 펼친 빈 폴더는 설치된 애플리케이션에서 이름 없는 파일 행을 보이지 않는다. Input: mygo 애플리케이션의 files plugin 0.0.29는 `.soksak/messages`의 빈 폴더를 펼치면 각각 이름 없는 파일 행을 보인다. P118이 출시되지 않았고 그 그림을 창에서 확인한 적이 없기 때문이다. Expected: 빌드한 plugin으로 창에서 P118을 확인하고, 자식 행 없이 펼친 빈 폴더의 capture를 남긴 뒤 출시한다. Green: 이 저장소에서 빌드한 files plugin 0.0.30을 설치한 core 0.0.58 mygo 애플리케이션이 빈 폴더 `.soksak/messages/tab-2r366y`를 펼친다. `files.tree`는 그 바로 다음에 형제 폴더를 나열하고, 이름이 빈 행은 없으며, 창의 capture는 자식 행 없이 열린 폴더를 보인다.

@@ -62,6 +62,8 @@
 
 ## Unreleased
 
+- P121: The package.json repository field is https://github.com/soksak-app/plugin-files, the form that the registry requires.
+
 - F472-files: The names of the commands state what they do, and `sok-check commands` holds them.
 - F468-files: The repository runs `soksak-check docs` and `soksak-check events` of the kit with `event-sources.json`.
 - F466-files: The repository pins the kit release that reports a citation of a local build log or a temporary log.
