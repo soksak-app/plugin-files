@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- F1250-6: `plugin.json` declares `maker` as `soksak`, the publisher of the release organisation.
 - P111: `test/stand-in-rules.test.mjs` fails on a module, timer, global, inline program, PATH tool or stand-in identifier in the tests, and the events test takes its runtime from the plugin API fixture instead of a hand-written object.
 - P120: The version is 0.0.30, which releases P118.
 - P118: An expanded folder with no listed child is listed by its own path, and only a collapsed folder gets the placeholder child that keeps it expandable. Red: the test failed with `['empty/', 'empty/` + placeholder + `']` where `['empty/']` was expected. Green: it passes.

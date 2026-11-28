@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- F1250-6: `plugin.json`이 `maker`를 `soksak`으로 선언한다. 배포 조직의 publisher다.
 - P111: `test/stand-in-rules.test.mjs`는 시험의 module, timer, global, inline program, PATH tool, stand-in 식별자에서 실패하고, events 시험은 손으로 쓴 객체 대신 plugin API fixture의 runtime을 쓴다.
 - P120: version은 0.0.30이며 P118을 release한다.
 - P118: expanded folder에 listed child가 없으면 자기 path만 나열하고, placeholder child는 expanded되지 않은 folder에만 준다. Red: 시험이 `['empty/', 'empty/` + placeholder + `']`로 실패했고, `['empty/']`를 기대했다. Green: 통과한다.

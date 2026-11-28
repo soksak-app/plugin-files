@@ -2,6 +2,7 @@
   "id": "files",
   "name": "파일",
   "description": "프로젝트의 파일 트리와 즐겨찾기를 사이드바에 보여 준다. 카드 표면은 없다.",
+  "maker": "soksak",
   "sections": [
     {
       "id": "files.tree",
