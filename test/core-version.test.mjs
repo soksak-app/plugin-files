@@ -13,10 +13,11 @@ test("the core compatibility documents state the engines.soksak that the package
   );
 });
 
-// The package declares the core range of its release: engines.soksak is the only relation of the plugin to core (P116). Core 0.0.40 is the
-// first release that accepts exposes.element (P94), and the range starts at that release.
-test("the package declares the core range ^0.0.41 (P116)", () => {
-  assert.equal(pkg.engines.soksak, "^0.0.41");
+// The package declares the core range of its release: engines.soksak is the only relation of the plugin to core (P116). Core 0.0.61 is the
+// first release whose plugin API requires the maker field (core F1217-9-2-1), and core 0.0.41 to 0.0.60 refuse it as an unknown field, so
+// the range starts at that release (P123).
+test("the package declares the core range ^0.0.61 (P123)", () => {
+  assert.equal(pkg.engines.soksak, "^0.0.61");
 });
 
 // A range ^0.0.z admits core 0.0.z and every later 0.0 release (core docs/spec/installation.md#versions-and-ranges), so the
