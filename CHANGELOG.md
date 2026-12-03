@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- P122: Version 0.0.31 is released.
 - P123: `engines.soksak` is `^0.0.61`, the first core release whose plugin API requires `maker`, because core 0.0.41 to 0.0.60 refuse a plugin.json with `maker` as an unknown field. Red: the version test failed with `actual: '^0.0.41'`. Green: it passes.
 - P122: The version is 0.0.31, which releases the `maker` field of `plugin.json` for the registry format 4 build, which reads it from the newest listed version.
 - F1250-6: `plugin.json` declares `maker` as `soksak`, the publisher of the release organisation.

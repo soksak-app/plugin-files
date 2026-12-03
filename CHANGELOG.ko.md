@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- P122: version 0.0.31가 릴리즈됐다.
 - P123: `engines.soksak`은 `^0.0.61`이다. core 0.0.41부터 0.0.60까지는 `maker`가 있는 plugin.json을 알 수 없는 field로 거부하므로, `maker`를 요구하는 첫 core release는 0.0.61이다. Red: version test가 `actual: '^0.0.41'`로 실패했다. Green: 통과한다.
 - P122: version은 0.0.31이고, registry format 4 build가 목록에 오른 최신 version에서 읽는 `plugin.json`의 `maker` 필드를 release한다.
 - P121: package.json의 repository 필드는 registry가 요구하는 https://github.com/soksak-app/plugin-files 형식이다.

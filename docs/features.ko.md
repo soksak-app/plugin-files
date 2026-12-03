@@ -1,7 +1,7 @@
 # 기능
 
 - [o] P123 — P0, P122 다음: plugin은 maker 필드를 받는 core 범위를 선언한다. 입력: `engines.soksak`이 `^0.0.41`였고, core 0.0.41부터 0.0.60까지는 `maker`가 있는 plugin.json을 `unknown field maker`로 거부한다. core 0.0.61(core F1217-9-2-1)이 이를 요구하는 첫 release이므로, P122는 0.0.61 이전의 모든 설치된 core가 거부한다. 동작: 범위는 release를 거부하는 core 0.0.41부터 0.0.60까지를 허용했다. 기대: `engines.soksak`은 `^0.0.61`이고, 호환성 문서가 이를 적는다. Red: `test/core-version.test.mjs`가 `actual: '^0.0.41'`, `expected: '^0.0.61'`로 실패했다. Green: 같은 파일이 통과하고, `package.json`, `docs/spec/core-compatibility.md`와 `.ko.md`가 `^0.0.61`을 적는다.
-- [~] P122 — P1: `plugin.json`의 `maker` 필드를 version 0.0.31으로 release한다. registry format 4 build가 목록에 오른 최신 version에서 읽는다. 남은 것: main으로의 push와 release 실행. 재개: `maker`를 읽는 core 0.0.61이 릴리즈되었다.
+- [o] P122 — P1: `plugin.json`의 `maker` 필드를 version 0.0.31으로 release한다. registry format 4 build가 목록에 오른 최신 version에서 읽는다. 결과: v0.0.31 release가 게시됐고, registry가 이를 올린다.
 - [o] P121 — P1: package.json의 repository 필드는 registry가 요구하는 https 주소 https://github.com/soksak-app/plugin-files로 저장소를 적는다. 입력: 필드가 npm 형식 git+https://github.com/soksak-app/plugin-files.git였다. 동작: 필드는 https://github.com/soksak-app/plugin-files를 담는다. 검증: make check 통과.
 - [o] F1250-6 — P1, core F1250을 따른다: `plugin.json`은 publisher `maker`를 `soksak`으로 선언한다. core plugin reader가 이를 요구한다. Red: 현재 core의 `validateManifest`가 HEAD의 manifest를 `plugin files: maker is required`로 거부했다. Green: 변환된 manifest가 `validateManifest`를 통과한다.
 - [o] P120 — P0, P119를 위해: P118을 담은 0.0.30을 release한다.
