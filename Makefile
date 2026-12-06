@@ -1,5 +1,5 @@
 # files plugin repository 의 test, check 와 pack(docs/features.md). pack 은 pnpm pack 으로 release 를 쓴다.
-.PHONY: install test check pack check-range install-hooks
+.PHONY: install test test-app check pack check-range install-hooks
 
 # test 는 이 plugin 의 테스트만 실행한다. SDK 도구와 SDK import 를 쓰지 않는다.
 # The installation stage (core docs/spec/plugins.md#repositories): it installs the locked dependencies; the tests, checks and packs consume them without installing.
@@ -8,6 +8,12 @@ install:
 
 test:
 	pnpm test
+
+# test-app runs the window checks of e2e/ against the published core application of the @soksak/window-check release that
+# package.json names (docs/operations/window-checks.md). It needs a display and a person's computer, so it runs only locally and
+# no workflow runs it.
+test-app:
+	pnpm exec sok-test-app
 
 # check 는 package.json 이 pin 한 kit release 의 검사를 실행한다. sok-check events 는 소스에서 빠진 record 를 세고 emit 지점을
 # events.json 과 대조하며(event-sources.json 이 선언 파일이다), sok-check docs 는 record 를 검사한다. application 은 release 를
