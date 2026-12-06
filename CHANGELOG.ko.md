@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- P126: 기록과 stand-in 검사 test는 시험 대역을 mock이라 부른다. 검사의 stand-in 단어 목록은 그대로다.
 - P124: main push는 검사만 실행한다. 사람이 `gh workflow run release.yml -R soksak-app/plugin-files --ref main`으로 release를 시작한다.
 - P122: version 0.0.31가 릴리즈됐다.
 - P123: `engines.soksak`은 `^0.0.61`이다. core 0.0.41부터 0.0.60까지는 `maker`가 있는 plugin.json을 알 수 없는 field로 거부하므로, `maker`를 요구하는 첫 core release는 0.0.61이다. Red: version test가 `actual: '^0.0.41'`로 실패했다. Green: 통과한다.
@@ -105,7 +106,7 @@
   한 개는 `plugin.json`의 0.0.8 대신 sidecar 0.0.7을 기대했다. F239-82-files가
   해당 stale fixture와 assertion을 수정한다. Runtime acceptance는 대기 중이다.
 
-- F239-82-files: Host-page와 sidecar-wire test fake가 ready-time project
+- F239-82-files: Host-page와 sidecar-wire test mock이 ready-time project
   delivery를 사용하도록 맞추고, snapshot event는 local status name으로 비교하며
   manifest 기대값을 package version 0.0.8로 갱신한다. Project delivery 전
   project-bound operation이 거부되는 test를 추가한다. Red: 보존된 전체 package
@@ -163,7 +164,7 @@
 
 - P26-1: `plugin.json`이 plugin host page `ui/host.html`을 선언하고, 두 사이드바 section은 `status`를 선언한다. `package.json`의 `files`는 `ui/host.html`을 나열한다. section module(`ui/sections/`), 묶음 tree 라이브러리(`ui/vendor/`, `vendor/trees.js`), 묶음 script, plugin API 가짜를 쓰는 test 빌드, `@pierre/trees`, `esbuild`, `jsdom` 의존성을 제거한다. 선언하거나 import하는 곳이 없기 때문이다. `make test`는 SDK 없이 58개 test를 실행한다. `make check`는 `host`를 거부하는 고정 plugin API에서 여전히 실패하며(P26-4), Red: `test/manifest-shape.test.mjs`가 `ui/sections still exists`와 `ui/vendor still exists`로 실패했다. Green: `make test`가 58개 중 58개 통과한다.
 
-- F238-c-23: `make test`는 SDK 도구와 SDK import 없이 이 plugin의 테스트만 실행하고, 새 `make check`는 고정된 `@soksak/plugin-api`로 SDK 검사(manifest, exposure, engines, events, records)를 실행한다. `pack`은 `check`에 의존하며 CI는 둘을 모두 실행한다. section 모듈은 `build/test/ui`로 테스트하며, 이는 `ui/`의 복사본으로 plugin API import가 consumer 쪽 fake를 가리킨다. Red: `test/check-target.test.mjs`가 `test runs soksak-exposure`로, `test/sdk-boundary.test.mjs`가 `manifest.test.mjs`로 실패했다. Green: 각각 3/3, 1/1, `make test` 72/72, `make check` 통과.
+- F238-c-23: `make test`는 SDK 도구와 SDK import 없이 이 plugin의 테스트만 실행하고, 새 `make check`는 고정된 `@soksak/plugin-api`로 SDK 검사(manifest, exposure, engines, events, records)를 실행한다. `pack`은 `check`에 의존하며 CI는 둘을 모두 실행한다. section 모듈은 `build/test/ui`로 테스트하며, 이는 `ui/`의 복사본으로 plugin API import가 consumer 쪽 mock을 가리킨다. Red: `test/check-target.test.mjs`가 `test runs soksak-exposure`로, `test/sdk-boundary.test.mjs`가 `manifest.test.mjs`로 실패했다. Green: 각각 3/3, 1/1, `make test` 72/72, `make check` 통과.
 
 - F238-d-17-1: DOM-free 테스트가 `ui/declared-data.js`와 `ui/host-runtime.js`를 읽고, 두 파일 중 어느 쪽에서든 `document`, `window`, `innerHTML`, `createElement`, `querySelector`, `appendChild`가 나오면 실패한다. Red: `ui/host-runtime.js`에 `document.createElement("div");`를 덧붙이자 `DOM APIs found: document, createElement`로 실패했고, 파일을 복원한 뒤 테스트가 3/3을 통과한다.
 
@@ -199,4 +200,4 @@
 
 - F238-d-15: manifest, state status provider, module consumer를 declared tree/bookmark list value로 바꾼다. project path label을 유지하고 listing 실패 때 tree empty text를 비워 빈 폴더로 표시하지 않는다. plugin open command binding과 전역 listing-error 표시 경로는 소유 contract에 남아 있다.
 
-- F238-d-16: files sidecar의 snapshot/expand/collapse/select protocol을 사용하는 DOM-free plugin-host consumer를 추가한다. 구독 순서를 지키고 새 declared-tree 값을 갱신하며 application error display로 오류를 보고한다. sidecar dependency 최저 버전을 0.0.7로 올린다. `ui/host.js`는 core main에 실제 존재하는 `page`, `expose` export를 가져오며 core producer source는 host field와 ordered sidecar API를 지원한다. `ui/host.js`는 import를 fake-tested entry adapter에 연결한다(startup 2/2); runtime fake test는 4/4 통과한다. 실제 활성화는 published SDK release와 pinned 버전 manifest validation까지 보류하며 manifest는 의도적으로 활성화하지 않는다.
+- F238-d-16: files sidecar의 snapshot/expand/collapse/select protocol을 사용하는 DOM-free plugin-host consumer를 추가한다. 구독 순서를 지키고 새 declared-tree 값을 갱신하며 application error display로 오류를 보고한다. sidecar dependency 최저 버전을 0.0.7로 올린다. `ui/host.js`는 core main에 실제 존재하는 `page`, `expose` export를 가져오며 core producer source는 host field와 ordered sidecar API를 지원한다. `ui/host.js`는 import를 mock-tested entry adapter에 연결한다(startup 2/2); runtime mock test는 4/4 통과한다. 실제 활성화는 published SDK release와 pinned 버전 manifest validation까지 보류하며 manifest는 의도적으로 활성화하지 않는다.

@@ -1,5 +1,5 @@
 // The stand-in rule of the tests (core docs/operations/examples.md#test-kinds): a test judges code only with real inputs, so a test source
-// does not replace a module or a global function, does not fake a clock or timers, does not write program text and run it, does not put a
+// does not replace a module or a global function, does not mock a clock or timers, does not write program text and run it, does not put a
 // tool on PATH, and does not name a stand-in. The check reads each test source as text and fails on a line of these kinds.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -71,7 +71,7 @@ test("no test source names a stand-in, replaces a module, a timer or a global, w
 
 test("the stand-in check finds each kind on its line and names no finding in a line without one", () => {
   // The word `mock` of a replacement call is also an identifier part, so the replacement line has both findings.
-  assert.deepEqual(findStandIns("test/a.test.mjs", "function fakeRuntime() {}\nconst x = 1;\nmock.module('m', {});\n"), [
+  assert.deepEqual(findStandIns("test/a.test.mjs", "function mockRuntime() {}\nconst x = 1;\nmock.module('m', {});\n"), [
     "test/a.test.mjs:1 stand-in-name",
     "test/a.test.mjs:3 stand-in-name",
     "test/a.test.mjs:3 module-replacement",
