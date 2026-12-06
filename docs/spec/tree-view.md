@@ -43,7 +43,7 @@ removed row is not provided.
 
 ## Diagnostic entries
 
-`diagnostics.json` declares the section-view entries of the view benchmark of core (core `docs/spec/plugin-processes.md#section-views`)
+`diagnostics.json` declares the section-view entries of the view benchmark of core (core [section views](https://github.com/soksak-app/core/blob/main/docs/spec/plugin-processes.md#section-views))
 with the module `ui/section-diagnostics.js`, and `files` of `package.json` lists both. A view reads the declaration from `diagnostics` of
 its start values: start values without the member are an error, a `null` declaration loads nothing, and otherwise the view imports the
 module that the declaration names and serves the entries on its own surface once its first content is drawn.

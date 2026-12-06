@@ -39,7 +39,7 @@ container의 열린 shadow root에서 `data-item-path`를 가진 요소를 돌�
 
 ## 진단 entry
 
-`diagnostics.json`은 core view benchmark의 section-view entry(core `docs/spec/plugin-processes.md#section-views`)를 module
+`diagnostics.json`은 core view benchmark의 section-view entry(core [section views](https://github.com/soksak-app/core/blob/main/docs/spec/plugin-processes.md#section-views))를 module
 `ui/section-diagnostics.js`와 함께 선언하고, `package.json`의 `files`가 둘을 나열한다. View는 시작 값의 `diagnostics`에서 선언을 읽는다.
 그 member가 없는 시작 값은 오류이고, `null` 선언은 아무것도 불러오지 않으며, 그 밖에는 view가 선언이 가리키는 module을 import하고 첫
 내용을 그린 뒤 자기 surface에서 entry를 제공한다.
